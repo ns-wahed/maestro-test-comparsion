@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Compare HTML Files</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1 class="main-title">🔍 Compare HTML Files</h1>
+  <form id="compareForm" class="compare-form">
+    <div class="form-group">
+      <div class="file-input-row">
+        <label for="jsonFile1">File 1</label>
+        <input type="file" id="jsonFile1" accept=".html">
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="file-input-row">
+        <label for="jsonFile2">File 2</label>
+        <input type="file" id="jsonFile2" accept=".html">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="teamFilter">Team</label>
+      <select id="teamFilter">
+        <option value="">All</option>
+        <option value="shazam">shazam</option>
+        <option value="hulk">hulk</option>
+        <option value="ironheart">ironheart</option>
+      </select>
+    </div>
+    <button type="submit" class="compare-btn">Compare</button>
+  </form>
+  <div id="compareOutput" class="compare-output"></div>
+  <script>
+    document.getElementById('jsonFile1').addEventListener('change', function(e) {
+      const fileName = e.target.files[0] ? e.target.files[0].name : 'No file chosen';
+      document.getElementById('fileName1').textContent = fileName;
+    });
+    document.getElementById('jsonFile2').addEventListener('change', function(e) {
+      const fileName = e.target.files[0] ? e.target.files[0].name : 'No file chosen';
+      document.getElementById('fileName2').textContent = fileName;
+    });
+  </script>
+  <script src="compare.js"></script>
+</body>
+</html>
